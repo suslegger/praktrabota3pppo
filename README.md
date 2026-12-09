@@ -1,68 +1,118 @@
 # Практическая работа № 5. Паттерн «Строитель» (Builder)
 
-Программа по тому же варианту, что и предыдущие работы: интеллектуальная
-платформа сопровождения ИТ-инфраструктуры. В качестве паттерна выбран
-**Строитель (Builder)**: он позволяет пошагово собирать сложный объект —
-отчёт об инциденте — и получать разные представления одного и того же отчёта.
+Консольное приложение преобразует статью из текстового файла формата TXT
+в XML-документ и проверяет корректность хеш-кода статьи. Тема статьи —
+отчёт об инциденте в интеллектуальной платформе сопровождения
+ИТ-инфраструктуры.
 
 ## Что делает программа
 
-1. Формирует снимок инцидента `IncidentData` по заявке TCK-1003 (перегрев
-   процессора на АРМ WS-310).
-2. Создаёт распорядителя `ReportDirector` с конкретным строителем.
-3. Директор последовательно вызывает шаги построения:
+1. Читает TXT-файл статьи. Формат файла:
+
+   ```text
+   TITLE: заголовок статьи
+   AUTHORS: Фамилия И.О.; Фамилия И.О.
+   HASH: sha256-хеш статьи
+   ---
+   текст статьи
+   ```
+
+2. Считает SHA-256 от канонического представления статьи
+   (заголовок + авторы + текст) и сравнивает с `HASH` из файла.
+3. Создаёт распорядителя `ArticleConversionDirector` с конкретным строителем.
+4. Последовательно выполняет шаги построения:
    - заголовок;
-   - оборудование;
-   - телеметрия;
-   - диагностика;
-   - устранение;
-   - ответ сотруднику.
-4. Получает готовый продукт `IncidentReport`:
-   - в текстовом виде (`TextReportBuilder`);
-   - в XML-виде (`XmlReportBuilder`).
-5. Выводит оба отчёта в консоль и сохраняет их в папку `output/`.
+   - авторы;
+   - текст статьи;
+   - блок проверки хеш-кода.
+5. Получает готовый продукт `ArticleDocument`:
+   - в текстовом виде (`ArticleTextBuilder`);
+   - в XML-виде (`ArticleXmlBuilder`).
+6. Выводит оба представления в консоль и сохраняет их в папку `output/`.
+
+Демонстрационные файлы:
+
+- `input/article-valid.txt` — хеш-код корректен;
+- `input/article-invalid.txt` — текст изменён, хеш-код не совпадает.
+
+Для невалидного файла программа не скрывает ошибку: документ всё равно
+строится, но в текстовом отчёте выводится «НЕКОРРЕКТНЫЙ», а в XML —
+`valid="false"` и расчётный хеш.
 
 ## Запуск
 
 Из корня репозитория:
 
 ```powershell
-dotnet run --project .\src\ItSupport.BuilderReport.csproj
+dotnet run --project .\BuilderReport\src\ItSupport.BuilderReport.csproj
+```
+
+Можно передать свой TXT-файл:
+
+```powershell
+dotnet run --project .\BuilderReport\src\ItSupport.BuilderReport.csproj -- .\BuilderReport\input\article-valid.txt
 ```
 
 После запуска создаются:
 
-- `output/incident-report.txt` — текстовый отчёт;
-- `output/incident-report.xml` — XML-отчёт.
+- `output/article-valid.txt` — текстовое представление;
+- `output/article-valid.xml` — XML-представление;
+- `output/article-invalid.txt` — отчёт с сообщением о неверном хеше;
+- `output/article-invalid.xml` — XML с `valid="false"`.
 
 ## Участники паттерна
 
 | Роль | Класс | Назначение |
 |---|---|---|
-| Product | `IncidentReport` | готовый отчёт, содержащий формат и текст |
-| Builder | `ReportBuilder` | абстрактные шаги построения отчёта |
-| ConcreteBuilder | `TextReportBuilder` | собирает текстовое представление |
-| ConcreteBuilder | `XmlReportBuilder` | собирает XML-представление |
-| Director | `ReportDirector` | задаёт порядок шагов построения |
-| Client | `Program` | выбирает строителя и запускает директора |
+| Product | `ArticleDocument` | готовый документ: формат, содержимое, признак валидности хеша |
+| Builder | `ArticleDocumentBuilder` | абстрактные шаги построения документа |
+| ConcreteBuilder | `ArticleTextBuilder` | собирает текстовое представление |
+| ConcreteBuilder | `ArticleXmlBuilder` | собирает XML-представление |
+| Director | `ArticleConversionDirector` | задаёт порядок шагов построения |
+| Client | `Program` | читает файл, проверяет хеш и запускает директора |
+
+## Проверка хеш-кода
+
+Хеш считается по строке:
+
+```text
+<заголовок>\n<авторы через "; ">\n<текст статьи>
+```
+
+Перед вычислением:
+
+- переводы строк приводятся к `\n`;
+- пробелы в конце строк удаляются;
+- заголовок, авторы и текст обрезаются по краям.
+
+Используется SHA-256, результат записывается в hexadecimal в нижнем регистре.
+Сравнение выполняется без учёта регистра.
 
 ## Структура
 
-```
+```text
 README.md
 diagram/
    ├── builder-class-diagram.drawio
-   └── builder-class-diagram.drawio.svg
+   ├── builder-class-diagram.drawio.svg
+   └── builder-class-diagram.drawio.png
+input/
+   ├── article-valid.txt
+   └── article-invalid.txt
 src/
    ├── Domain/
-   │   └── IncidentData.cs      # входные данные об инциденте
+   │   └── Article.cs                 # статья, прочитанная из TXT
+   ├── Input/
+   │   └── ArticleTxtReader.cs        # разбор TXT-файла
+   ├── Services/
+   │   └── ArticleHashValidator.cs    # SHA-256 и проверка хеша
    ├── Report/
-   │   ├── IncidentReport.cs    # продукт
-   │   ├── ReportBuilder.cs     # абстрактный строитель
-   │   ├── TextReportBuilder.cs # текстовый строитель
-   │   ├── XmlReportBuilder.cs  # XML-строитель
-   │   └── ReportDirector.cs    # распорядитель
-   ├── Program.cs               # клиент
+   │   ├── ArticleDocument.cs         # продукт
+   │   ├── ArticleDocumentBuilder.cs  # абстрактный строитель
+   │   ├── ArticleTextBuilder.cs      # текстовый строитель
+   │   ├── ArticleXmlBuilder.cs       # XML-строитель
+   │   └── ArticleConversionDirector.cs # распорядитель
+   ├── Program.cs                     # клиент
    └── ItSupport.BuilderReport.csproj
 ```
 
@@ -71,11 +121,10 @@ src/
 Диаграмма построена для паттерна Строитель и находится в папке `diagram/`:
 
 - `builder-class-diagram.drawio` — редактируемый файл draw.io;
-- `builder-class-diagram.drawio.svg` — векторное изображение.
+- `builder-class-diagram.drawio.svg` — векторное изображение;
+- `builder-class-diagram.drawio.png` — растровое изображение для отчёта.
 
-На диаграмме показаны `Program` (Client), `ReportDirector` (Director),
-`ReportBuilder` (Builder), два конкретных строителя, продукт `IncidentReport`
-и входные данные `IncidentData`. Для компактности у конкретных строителей
-список методов сокращён до `+Build...()`; в коде они реализуют все шаги
-`BuildHeader`, `BuildEquipment`, `BuildTelemetry`, `BuildDiagnostics`,
-`BuildRemediation` и `BuildLlmReply`.
+На диаграмме показаны `Program` (Client), `ArticleConversionDirector`
+(Director), `ArticleDocumentBuilder` (Builder), два конкретных строителя,
+продукт `ArticleDocument`, входная модель `Article`, читатель TXT
+`ArticleTxtReader` и проверка хеша `ArticleHashValidator`.

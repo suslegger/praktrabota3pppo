@@ -3,71 +3,128 @@ using System.Text;
 namespace ItSupport.BuilderReport;
 
 /// <summary>
-/// Клиент паттерна Строитель. Создаёт распорядителя с конкретным строителем,
-/// получает готовый отчёт и сохраняет его в файл.
+/// Клиент паттерна Строитель. Читает статьи из TXT-файлов, проверяет хеш-код,
+/// создаёт распорядителя с конкретным строителем и сохраняет результаты.
 /// </summary>
 internal static class Program
 {
-    private static void Main()
+    private static void Main(string[] args)
     {
         Console.OutputEncoding = Encoding.UTF8;
 
-        var incident = CreateDemoIncident();
+        var inputDirectory = ResolveDirectory("input");
+        var outputDirectory = ResolveDirectory("output", createIfMissing: true);
 
-        var textDirector = new ReportDirector(new TextReportBuilder());
-        var textReport = textDirector.Construct(incident);
+        var files = args.Length > 0
+            ? args
+            : new[]
+            {
+                Path.Combine(inputDirectory, "article-valid.txt"),
+                Path.Combine(inputDirectory, "article-invalid.txt")
+            };
 
-        var xmlDirector = new ReportDirector(new XmlReportBuilder());
-        var xmlReport = xmlDirector.Construct(incident);
+        var processed = 0;
 
-        Console.WriteLine("=== Текстовый отчёт ===");
-        textReport.Print();
+        foreach (var file in files)
+        {
+            if (!File.Exists(file))
+            {
+                Console.WriteLine($"Файл не найден: {file}");
+                continue;
+            }
+
+            ProcessFile(file, outputDirectory);
+            processed++;
+        }
+
+        if (processed == 0)
+        {
+            Console.WriteLine("Не найдено ни одного TXT-файла со статьёй.");
+            return;
+        }
 
         Console.WriteLine();
-        Console.WriteLine("=== XML-отчёт ===");
-        xmlReport.Print();
-
-        var outputDirectory = Path.Combine(Directory.GetCurrentDirectory(), "output");
-        Directory.CreateDirectory(outputDirectory);
-
-        var textPath = Path.Combine(outputDirectory, "incident-report.txt");
-        var xmlPath = Path.Combine(outputDirectory, "incident-report.xml");
-
-        File.WriteAllText(textPath, textReport.Content, Encoding.UTF8);
-        File.WriteAllText(xmlPath, xmlReport.Content, Encoding.UTF8);
-
-        Console.WriteLine();
-        Console.WriteLine($"Файлы сохранены: {textPath}, {xmlPath}");
+        Console.WriteLine($"Обработано файлов: {processed}. Результаты: {outputDirectory}");
     }
 
-    private static IncidentData CreateDemoIncident()
-        => new(
-            TicketNumber: "TCK-1003",
-            Employee: "Кузнецов Д.В.",
-            WorkstationId: "WS-310",
-            WorkstationName: "АРМ кладовщика",
-            Room: "корпус 2, каб. 3",
-            Address: "Кемерово, ул. Терешковой, 41",
-            Telemetry: new TelemetrySnapshot(
-                DiskFreePercent: 40,
-                NetworkAvailable: true,
-                CpuTemperature: 96,
-                PowerSupplyOk: true),
-            Fault: new FaultInfo(
-                Code: "OVERHEAT",
-                Title: "Перегрев процессора",
-                Details: "Температура 96 °C (порог — 85 °C).",
-                CanBeFixedRemotely: false),
-            Remediation: new RemediationInfo(
-                Strategy: "Выезд инженера",
-                Summary: "Требуется выезд по адресу Кемерово, ул. Терешковой, 41.",
-                RouteDistanceKm: 3.7,
-                RouteMinutes: 12),
-            LlmReply: "Здравствуйте, Кузнецов Д.В.! По заявке TCK-1003 " +
-                      "зарегистрирована неисправность «Перегрев процессора». " +
-                      "Требуется выезд по адресу Кемерово, ул. Терешковой, 41. " +
-                      "Инженер уже в пути, ориентировочное время прибытия — 12 мин. " +
-                      "Рекомендация: проверить систему охлаждения и очистить " +
-                      "вентиляционные отверстия. Пожалуйста, не выключайте АРМ " +
-                      "и ожидайте инженера.");
+    private static void ProcessFile(string path, string outputDirectory)
+    {
+        Console.WriteLine(new string('=', 70));
+        Console.WriteLine($"ИСХОДНЫЙ ФАЙЛ: {Path.GetFileName(path)}");
+        Console.WriteLine(new string('=', 70));
+
+        var article = ArticleTxtReader.Read(path);
+        var hash = ArticleHashValidator.Validate(article);
+
+        Console.WriteLine($"Заголовок:        {article.Title}");
+        Console.WriteLine($"Авторы:           {string.Join("; ", article.Authors)}");
+        Console.WriteLine($"Хеш-код в файле:  {hash.ExpectedHash}");
+        Console.WriteLine($"Расчётный хеш:    {hash.ActualHash}");
+        Console.WriteLine($"Проверка:         {(hash.IsValid ? "хеш-код КОРРЕКТНЫЙ" : "хеш-код НЕКОРРЕКТНЫЙ")}");
+        Console.WriteLine();
+
+        var textBuilder = new ArticleTextBuilder();
+        var textDirector = new ArticleConversionDirector(textBuilder);
+        var textDocument = textDirector.Construct(article, hash);
+
+        var xmlBuilder = new ArticleXmlBuilder();
+        var xmlDirector = new ArticleConversionDirector(xmlBuilder);
+        var xmlDocument = xmlDirector.Construct(article, hash);
+
+        Console.WriteLine("--- Текстовое представление ---");
+        textDocument.Print();
+
+        Console.WriteLine();
+        Console.WriteLine("--- XML-представление ---");
+        xmlDocument.Print();
+
+        var baseName = Path.GetFileNameWithoutExtension(path);
+        var textPath = Path.Combine(outputDirectory, $"{baseName}.txt");
+        var xmlPath = Path.Combine(outputDirectory, $"{baseName}.xml");
+
+        File.WriteAllText(textPath, textDocument.Content, Encoding.UTF8);
+        File.WriteAllText(xmlPath, xmlDocument.Content, Encoding.UTF8);
+
+        Console.WriteLine();
+        Console.WriteLine($"Сохранено: {textPath}");
+        Console.WriteLine($"Сохранено: {xmlPath}");
+        Console.WriteLine();
+    }
+
+    private static string ResolveDirectory(string name, bool createIfMissing = false)
+    {
+        var candidates = new[]
+        {
+            Path.Combine(Directory.GetCurrentDirectory(), name),
+            Path.Combine(Directory.GetCurrentDirectory(), "BuilderReport", name),
+            Path.Combine(AppContext.BaseDirectory, name),
+            Path.Combine(AppContext.BaseDirectory, "..", "..", "..", name)
+        };
+
+        foreach (var candidate in candidates)
+        {
+            var fullPath = Path.GetFullPath(candidate);
+
+            if (Directory.Exists(fullPath))
+            {
+                return fullPath;
+            }
+        }
+
+        if (createIfMissing)
+        {
+            var projectDirectory = Directory.Exists(
+                Path.Combine(Directory.GetCurrentDirectory(), "BuilderReport"))
+                ? Path.Combine(Directory.GetCurrentDirectory(), "BuilderReport")
+                : Directory.GetCurrentDirectory();
+
+            var outputPath = Path.GetFullPath(Path.Combine(projectDirectory, name));
+            Directory.CreateDirectory(outputPath);
+            return outputPath;
+        }
+
+        throw new DirectoryNotFoundException(
+            $"Не удалось найти каталог \"{name}\". " +
+            "Запустите программу из корня репозитория или из папки BuilderReport.");
+    }
 }
