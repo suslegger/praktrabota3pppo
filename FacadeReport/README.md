@@ -43,7 +43,7 @@
 ## Запуск
 
 ```powershell
-dotnet run --project .\FacadeReport\src\TravelFacade.Client\TravelFacade.Client.csproj
+dotnet run --project .\FacadeReport\src\EngineerDispatch.Client\EngineerDispatch.Client.csproj
 ```
 
 ## Структура
@@ -51,7 +51,7 @@ dotnet run --project .\FacadeReport\src\TravelFacade.Client\TravelFacade.Client.
 ```text
 FacadeReport.sln
 src/
-  TravelFacade.Core/
+  EngineerDispatch.Core/
     EngineerTrip.cs                       # заявка, маршрут и план выезда
     EngineerDispatchFacade.cs             # фасад
     Subsystem/
@@ -59,7 +59,7 @@ src/
       RoutePlanner.cs                     # маршруты по Москве
       TravelCostCalculator.cs             # стоимость выезда
       EngineerNotifier.cs                 # уведомление инженера
-  TravelFacade.Client/
+  EngineerDispatch.Client/
     Program.cs                            # клиент
 diagram/
   facade-class-diagram.drawio

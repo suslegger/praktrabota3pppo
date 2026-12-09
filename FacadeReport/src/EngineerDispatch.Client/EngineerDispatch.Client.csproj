@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>ItSupport.EngineerDispatch.Client</RootNamespace>
+    <AssemblyName>ItSupport.EngineerDispatch.Client</AssemblyName>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EngineerDispatch.Core\EngineerDispatch.Core.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -5,9 +5,9 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72D-47B6-A68D-7590B98EB39B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TravelFacade.Core", "src\TravelFacade.Core\TravelFacade.Core.csproj", "{9384461B-3133-40BF-9413-4F4CC3AC646D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EngineerDispatch.Core", "src\EngineerDispatch.Core\EngineerDispatch.Core.csproj", "{9384461B-3133-40BF-9413-4F4CC3AC646D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TravelFacade.Client", "src\TravelFacade.Client\TravelFacade.Client.csproj", "{188A5059-42B9-44DB-8490-BC099086E81F}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EngineerDispatch.Client", "src\EngineerDispatch.Client\EngineerDispatch.Client.csproj", "{188A5059-42B9-44DB-8490-BC099086E81F}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
