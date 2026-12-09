@@ -1,0 +1,404 @@
+<mxfile host="Electron">
+  <diagram id="state-class-diagram" name="State">
+    <mxGraphModel dx="1406" dy="1127" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1220" pageHeight="760" math="0" shadow="0" adaptiveColors="auto">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="concrete-frame" parent="1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;startSize=32;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;spacingTop=4;dashed=1;fillColor=none;strokeColor=#666666;" value="&lt;b&gt;ConcreteStates&lt;/b&gt;" vertex="1">
+          <mxGeometry height="500" width="920" x="920" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="newstate" parent="concrete-frame" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;startSize=46;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;spacingTop=4;" value="&lt;b&gt;NewTicketState&lt;/b&gt;&lt;br&gt;&lt;i&gt;«ConcreteState»&lt;/i&gt;" vertex="1">
+          <mxGeometry height="118" width="280" x="20" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="newstate-m0" parent="newstate" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+OnAccept()" vertex="1">
+          <mxGeometry height="24" width="280" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="newstate-m1" parent="newstate" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+OnReject()" vertex="1">
+          <mxGeometry height="24" width="280" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="newstate-m2" parent="newstate" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+OnProcessWithLlm()" vertex="1">
+          <mxGeometry height="24" width="280" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="clarifying" parent="concrete-frame" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;startSize=46;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;spacingTop=4;" value="&lt;b&gt;ClarifyingState&lt;/b&gt;&lt;br&gt;&lt;i&gt;«ConcreteState»&lt;/i&gt;" vertex="1">
+          <mxGeometry height="118" width="280" x="320" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="clarifying-m0" parent="clarifying" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+OnMessage()" vertex="1">
+          <mxGeometry height="24" width="280" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="clarifying-m1" parent="clarifying" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+OnTryRemoteFix()" vertex="1">
+          <mxGeometry height="24" width="280" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="clarifying-m2" parent="clarifying" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+OnReject()" vertex="1">
+          <mxGeometry height="24" width="280" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="llmstate" parent="concrete-frame" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;startSize=46;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;spacingTop=4;" value="&lt;b&gt;LlmProcessedState&lt;/b&gt;&lt;br&gt;&lt;i&gt;«ConcreteState»&lt;/i&gt;" vertex="1">
+          <mxGeometry height="118" width="280" x="620" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="llmstate-m0" parent="llmstate" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+OnAccept()" vertex="1">
+          <mxGeometry height="24" width="280" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="llmstate-m1" parent="llmstate" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+OnReject()" vertex="1">
+          <mxGeometry height="24" width="280" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="llmstate-m2" parent="llmstate" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+OnTryRemoteFix()" vertex="1">
+          <mxGeometry height="24" width="280" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="remote" parent="concrete-frame" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;startSize=46;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;spacingTop=4;" value="&lt;b&gt;RemoteFixState&lt;/b&gt;&lt;br&gt;&lt;i&gt;«ConcreteState»&lt;/i&gt;" vertex="1">
+          <mxGeometry height="118" width="280" x="20" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="remote-m0" parent="remote" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+OnRemoteFixSucceeded()" vertex="1">
+          <mxGeometry height="24" width="280" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="remote-m1" parent="remote" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+OnRemoteFixFailed()" vertex="1">
+          <mxGeometry height="24" width="280" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="remote-m2" parent="remote" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+OnMessage()" vertex="1">
+          <mxGeometry height="24" width="280" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="routestate" parent="concrete-frame" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;startSize=46;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;spacingTop=4;" value="&lt;b&gt;RouteState&lt;/b&gt;&lt;br&gt;&lt;i&gt;«ConcreteState»&lt;/i&gt;" vertex="1">
+          <mxGeometry height="94" width="280" x="320" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="routestate-m0" parent="routestate" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+OnBuildRoute()" vertex="1">
+          <mxGeometry height="24" width="280" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="routestate-m1" parent="routestate" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+OnMessage()" vertex="1">
+          <mxGeometry height="24" width="280" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="onsite" parent="concrete-frame" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;startSize=46;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;spacingTop=4;" value="&lt;b&gt;OnSiteState&lt;/b&gt;&lt;br&gt;&lt;i&gt;«ConcreteState»&lt;/i&gt;" vertex="1">
+          <mxGeometry height="94" width="280" x="620" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="onsite-m0" parent="onsite" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+OnCompleteOnSite()" vertex="1">
+          <mxGeometry height="24" width="280" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="onsite-m1" parent="onsite" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+OnMessage()" vertex="1">
+          <mxGeometry height="24" width="280" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="rejected" parent="concrete-frame" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;startSize=46;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;spacingTop=4;" value="&lt;b&gt;RejectedState&lt;/b&gt;&lt;br&gt;&lt;i&gt;«ConcreteState»&lt;/i&gt;" vertex="1">
+          <mxGeometry height="70" width="280" x="20" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="rejected-m0" parent="rejected" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+OnMessage()" vertex="1">
+          <mxGeometry height="24" width="280" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="resolved" parent="concrete-frame" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;startSize=46;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;spacingTop=4;" value="&lt;b&gt;ResolvedState&lt;/b&gt;&lt;br&gt;&lt;i&gt;«ConcreteState»&lt;/i&gt;" vertex="1">
+          <mxGeometry height="70" width="280" x="320" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="resolved-m0" parent="resolved" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="-terminal state" vertex="1">
+          <mxGeometry height="24" width="280" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="program" parent="1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;startSize=46;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;spacingTop=4;" value="&lt;b&gt;Program&lt;/b&gt;&lt;br&gt;&lt;i&gt;«Client»&lt;/i&gt;" vertex="1">
+          <mxGeometry height="70" width="220" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="program-m0" parent="program" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+Main(): void" vertex="1">
+          <mxGeometry height="24" width="220" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="consoleui" parent="1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;startSize=46;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;spacingTop=4;" value="&lt;b&gt;ConsoleUi&lt;/b&gt;&lt;br&gt;&lt;i&gt;«Client»&lt;/i&gt;" vertex="1">
+          <mxGeometry height="142" width="300" x="40" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="consoleui-m0" parent="consoleui" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="-inventory: InventoryService" vertex="1">
+          <mxGeometry height="24" width="300" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="consoleui-m1" parent="consoleui" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="-routePlanner: IRoutePlanner" vertex="1">
+          <mxGeometry height="24" width="300" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="consoleui-m2" parent="consoleui" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="-llm: ILlmAssistant" vertex="1">
+          <mxGeometry height="24" width="300" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="consoleui-m3" parent="consoleui" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+Run(): void" vertex="1">
+          <mxGeometry height="24" width="300" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="inventory" parent="1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;startSize=46;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;spacingTop=4;" value="&lt;b&gt;InventoryService&lt;/b&gt;&lt;br&gt;&lt;i&gt;«Inventory»&lt;/i&gt;" vertex="1">
+          <mxGeometry height="166" width="300" x="40" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="inventory-m0" parent="inventory" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="-items: List&amp;lt;Workstation&amp;gt;" vertex="1">
+          <mxGeometry height="24" width="300" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="inventory-m1" parent="inventory" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+GetAll(): Workstation[]" vertex="1">
+          <mxGeometry height="24" width="300" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="inventory-m2" parent="inventory" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+Add(item): void" vertex="1">
+          <mxGeometry height="24" width="300" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="inventory-m3" parent="inventory" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+Update(item): void" vertex="1">
+          <mxGeometry height="24" width="300" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="inventory-m4" parent="inventory" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+Delete(id): void" vertex="1">
+          <mxGeometry height="24" width="300" y="142" as="geometry" />
+        </mxCell>
+        <mxCell id="workstation" parent="1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;startSize=46;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;spacingTop=4;" value="&lt;b&gt;Workstation&lt;/b&gt;&lt;br&gt;&lt;i&gt;«Domain»&lt;/i&gt;" vertex="1">
+          <mxGeometry height="142" width="300" x="40" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="workstation-m0" parent="workstation" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+Id: string" vertex="1">
+          <mxGeometry height="24" width="300" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="workstation-m1" parent="workstation" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+Model: string" vertex="1">
+          <mxGeometry height="24" width="300" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="workstation-m2" parent="workstation" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+Location: Location" vertex="1">
+          <mxGeometry height="24" width="300" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="workstation-m3" parent="workstation" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+Employee: string" vertex="1">
+          <mxGeometry height="24" width="300" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="location" parent="1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;startSize=46;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;spacingTop=4;" value="&lt;b&gt;Location&lt;/b&gt;&lt;br&gt;&lt;i&gt;«Value object»&lt;/i&gt;" vertex="1">
+          <mxGeometry height="118" width="300" x="40" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="location-m0" parent="location" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+Building: string" vertex="1">
+          <mxGeometry height="24" width="300" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="location-m1" parent="location" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+Room: string" vertex="1">
+          <mxGeometry height="24" width="300" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="location-m2" parent="location" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+ToString(): string" vertex="1">
+          <mxGeometry height="24" width="300" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="ticket" parent="1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;startSize=46;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;spacingTop=4;" value="&lt;b&gt;SupportTicket&lt;/b&gt;&lt;br&gt;&lt;i&gt;«Context / Automaton»&lt;/i&gt;" vertex="1">
+          <mxGeometry height="358" width="440" x="460" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ticket-m0" parent="ticket" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="-Number, Description: string" vertex="1">
+          <mxGeometry height="24" width="440" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="ticket-m1" parent="ticket" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="-Workstation: Workstation" vertex="1">
+          <mxGeometry height="24" width="440" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ticket-m2" parent="ticket" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="-OperatorLocation: Location" vertex="1">
+          <mxGeometry height="24" width="440" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="ticket-m3" parent="ticket" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="-State: ITicketState" vertex="1">
+          <mxGeometry height="24" width="440" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="ticket-m4" parent="ticket" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="-History: List&amp;lt;string&amp;gt;" vertex="1">
+          <mxGeometry height="24" width="440" y="142" as="geometry" />
+        </mxCell>
+        <mxCell id="ticket-m5" parent="ticket" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="-Correspondence: string" vertex="1">
+          <mxGeometry height="24" width="440" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="ticket-m6" parent="ticket" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="-LlmDraft, RouteInfo: string" vertex="1">
+          <mxGeometry height="24" width="440" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="ticket-m7" parent="ticket" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+Accept(): void" vertex="1">
+          <mxGeometry height="24" width="440" y="214" as="geometry" />
+        </mxCell>
+        <mxCell id="ticket-m8" parent="ticket" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+Reject(reason): void" vertex="1">
+          <mxGeometry height="24" width="440" y="238" as="geometry" />
+        </mxCell>
+        <mxCell id="ticket-m9" parent="ticket" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+TryRemoteFix(): void" vertex="1">
+          <mxGeometry height="24" width="440" y="262" as="geometry" />
+        </mxCell>
+        <mxCell id="ticket-m10" parent="ticket" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+RemoteFixFailed(): void" vertex="1">
+          <mxGeometry height="24" width="440" y="286" as="geometry" />
+        </mxCell>
+        <mxCell id="ticket-m11" parent="ticket" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+BuildRoute(planner): void" vertex="1">
+          <mxGeometry height="24" width="440" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="ticket-m12" parent="ticket" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+CompleteOnSite(text): void" vertex="1">
+          <mxGeometry height="24" width="440" y="334" as="geometry" />
+        </mxCell>
+        <mxCell id="illm" parent="1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;startSize=46;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;spacingTop=4;" value="&lt;b&gt;ILlmAssistant&lt;/b&gt;&lt;br&gt;&lt;i&gt;«Service»&lt;/i&gt;" vertex="1">
+          <mxGeometry height="70" width="280" x="460" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="illm-m0" parent="illm" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+ComposeReply(ticket): string" vertex="1">
+          <mxGeometry height="24" width="280" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="llm" parent="1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;startSize=46;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;spacingTop=4;" value="&lt;b&gt;LlmAssistant&lt;/b&gt;&lt;br&gt;&lt;i&gt;«LLM adapter»&lt;/i&gt;" vertex="1">
+          <mxGeometry height="70" width="280" x="460" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="llm-m0" parent="llm" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+ComposeReply(ticket): string" vertex="1">
+          <mxGeometry height="24" width="280" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="iroute" parent="1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;startSize=46;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;spacingTop=4;" value="&lt;b&gt;IRoutePlanner&lt;/b&gt;&lt;br&gt;&lt;i&gt;«Service»&lt;/i&gt;" vertex="1">
+          <mxGeometry height="70" width="280" x="460" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="iroute-m0" parent="iroute" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+BuildRoute(from, to): string" vertex="1">
+          <mxGeometry height="24" width="280" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="route" parent="1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;startSize=46;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;spacingTop=4;" value="&lt;b&gt;RoutePlanner&lt;/b&gt;&lt;br&gt;&lt;i&gt;«Route service»&lt;/i&gt;" vertex="1">
+          <mxGeometry height="70" width="280" x="460" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="route-m0" parent="route" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+BuildRoute(from, to): string" vertex="1">
+          <mxGeometry height="24" width="280" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="istate" parent="1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;startSize=46;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;spacingTop=4;" value="&lt;b&gt;ITicketState&lt;/b&gt;&lt;br&gt;&lt;i&gt;«State»&lt;/i&gt;" vertex="1">
+          <mxGeometry height="286" width="400" x="1091" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="istate-m0" parent="istate" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+DisplayName: string" vertex="1">
+          <mxGeometry height="24" width="400" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="istate-m1" parent="istate" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+OnAccept(ticket)" vertex="1">
+          <mxGeometry height="24" width="400" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="istate-m2" parent="istate" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+OnReject(ticket, reason)" vertex="1">
+          <mxGeometry height="24" width="400" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="istate-m3" parent="istate" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+OnMessage(ticket, author, text)" vertex="1">
+          <mxGeometry height="24" width="400" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="istate-m4" parent="istate" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+OnProcessWithLlm(ticket, llm)" vertex="1">
+          <mxGeometry height="24" width="400" y="142" as="geometry" />
+        </mxCell>
+        <mxCell id="istate-m5" parent="istate" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+OnTryRemoteFix(ticket)" vertex="1">
+          <mxGeometry height="24" width="400" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="istate-m6" parent="istate" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+OnRemoteFixSucceeded(ticket, text)" vertex="1">
+          <mxGeometry height="24" width="400" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="istate-m7" parent="istate" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+OnRemoteFixFailed(ticket)" vertex="1">
+          <mxGeometry height="24" width="400" y="214" as="geometry" />
+        </mxCell>
+        <mxCell id="istate-m8" parent="istate" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+OnBuildRoute(ticket, planner)" vertex="1">
+          <mxGeometry height="24" width="400" y="238" as="geometry" />
+        </mxCell>
+        <mxCell id="istate-m9" parent="istate" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+OnCompleteOnSite(ticket, text)" vertex="1">
+          <mxGeometry height="24" width="400" y="262" as="geometry" />
+        </mxCell>
+        <mxCell id="statebase" parent="1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;startSize=46;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;spacingTop=4;" value="&lt;b&gt;TicketStateBase&lt;/b&gt;&lt;br&gt;&lt;i&gt;«abstract»&lt;/i&gt;" vertex="1">
+          <mxGeometry height="94" width="400" x="940" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="statebase-m0" parent="statebase" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+DisplayName (abstract)" vertex="1">
+          <mxGeometry height="24" width="400" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="statebase-m1" parent="statebase" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+virtual On...(): deny" vertex="1">
+          <mxGeometry height="24" width="400" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="program" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;endArrow=open;endFill=0;dashed=1;" target="consoleui" value="использует">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="150" y="125" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="consoleui" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;endArrow=open;endFill=0;dashed=1;" target="ticket" value="использует">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="consoleui" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;endArrow=open;endFill=0;dashed=1;" target="inventory" value="использует">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="120" y="345" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="consoleui" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;endArrow=open;endFill=0;dashed=1;" target="illm" value="использует">
+          <mxGeometry relative="1" x="0.2058" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="379" y="500" />
+              <mxPoint x="600" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="consoleui" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;endArrow=open;endFill=0;dashed=1;" target="iroute" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="380" y="221" />
+              <mxPoint x="380" y="835" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="inventory" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;endArrow=open;endFill=0;dashed=1;" target="workstation" value="хранит">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="workstation" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;endArrow=open;endFill=0;dashed=1;" target="location" value="имеет">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="ticket" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;endArrow=open;endFill=0;dashed=1;" target="istate" value="текущее состояние">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="ticket" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;endArrow=open;endFill=0;dashed=1;" target="illm" value="делегирует">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="803.5" y="555" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="ticket" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;endArrow=open;endFill=0;dashed=1;" target="iroute" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="801.9" y="835" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="statebase" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;endArrow=open;endFill=0;dashed=1;" target="istate" value="реализует">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="newstate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;endArrow=open;endFill=0;dashed=1;" target="statebase" value="наследует">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1080" y="540" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="clarifying" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;endArrow=open;endFill=0;dashed=1;" target="statebase" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1380" y="447" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="llmstate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;endArrow=open;endFill=0;dashed=1;" target="statebase" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1680" y="447" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="remote" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;endArrow=open;endFill=0;dashed=1;entryX=1;entryY=0;entryDx=0;entryDy=0;" target="statebase-m0" value="">
+          <mxGeometry relative="1" x="-0.8404" as="geometry">
+            <Array as="points">
+              <mxPoint x="1080" y="734.9" />
+              <mxPoint x="1886.1" y="734.9" />
+              <mxPoint x="1886.1" y="446" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="routestate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;endArrow=open;endFill=0;dashed=1;" target="statebase" value="">
+          <mxGeometry relative="1" x="-0.0006" as="geometry">
+            <Array as="points">
+              <mxPoint x="1380" y="732.5" />
+              <mxPoint x="1886.9" y="732.5" />
+              <mxPoint x="1886.9" y="447" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="onsite" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;endArrow=open;endFill=0;dashed=1;" target="statebase" value="наследует">
+          <mxGeometry relative="1" x="0.3327" as="geometry">
+            <Array as="points">
+              <mxPoint x="1887.1" y="810.5" />
+              <mxPoint x="1887.1" y="447" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="rejected" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;endArrow=open;endFill=0;dashed=1;entryX=1;entryY=0;entryDx=0;entryDy=0;" target="statebase-m0" value="">
+          <mxGeometry relative="1" x="-0.7631" as="geometry">
+            <Array as="points">
+              <mxPoint x="1080" y="907.1" />
+              <mxPoint x="1888.4" y="907.1" />
+              <mxPoint x="1888.4" y="446" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="1" source="resolved" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;endArrow=open;endFill=0;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="statebase" value="">
+          <mxGeometry relative="1" x="-0.0738" as="geometry">
+            <Array as="points">
+              <mxPoint x="1887.9" y="965" />
+              <mxPoint x="1887.9" y="447" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e19" edge="1" parent="1" source="newstate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;endArrow=open;endFill=0;dashed=1;" target="ticket" value="переход">
+          <mxGeometry relative="1" x="-0.3093" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="920" y="650" />
+              <mxPoint x="920" y="300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e20" edge="1" parent="1" source="llm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;endArrow=open;endFill=0;dashed=1;" target="illm" value="реализует">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" edge="1" parent="1" source="route" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;endArrow=open;endFill=0;dashed=1;" target="iroute" value="реализует">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
