@@ -1,0 +1,67 @@
+# Практическая работа № 6. Паттерн «Фасад»
+
+Библиотека классов и консольный клиент демонстрируют структурный шаблон
+**Фасад** в модуле планирования выездов инженеров к неисправным АРМ
+интеллектуальной платформы сопровождения ИТ-инфраструктуры.
+
+> По сквозной теме вместо варианта 3 таблицы 7.2 (расчёт стоимости
+> туристической путёвки) реализован фасад планирования выездов. Классы
+> туристических путёвок из проекта удалены.
+
+Заявка об инциденте содержит номер заявки, идентификатор АРМ, адрес в Москве
+и код неисправности. Фасад определяет, можно ли устранить проблему удалённо,
+а если нет — строит маршрут, считает стоимость выезда и формирует
+уведомление инженеру.
+
+## Роли паттерна
+
+| Роль | Класс | Назначение |
+|---|---|---|
+| Client | `Program` | обращается только к `EngineerDispatchFacade` |
+| Facade | `EngineerDispatchFacade` | координирует планирование выезда |
+| Input data | `EngineerTripRequest` | инцидент, АРМ, адрес, код неисправности |
+| Subsystem | `DiagnosticsService` | проверка возможности удалённого устранения |
+| Subsystem | `RoutePlanner` | построение маршрута до АРМ |
+| Subsystem | `TravelCostCalculator` | расчёт стоимости выезда |
+| Subsystem | `EngineerNotifier` | уведомление инженера |
+| Result | `RoutePlan` | расстояние и время в пути |
+| Result | `EngineerTripPlan` | решение и стоимость выезда |
+
+Клиент не знает о классах подсистемы. Он вызывает только
+`EngineerDispatchFacade.PlanTrip(request)` и получает `EngineerTripPlan`.
+
+## Правила расчёта
+
+- `DiagnosticsService`: коды `NETWORK` и `SOFTWARE` устраняются удалённо,
+  остальные требуют выезда.
+- `RoutePlanner`: для известных московских адресов возвращает готовый
+  маршрут, для остальных — резервный (12 км / 35 мин).
+- `TravelCostCalculator`: учитывает прямые расходы на выезд — бензин
+  и расходные материалы. Топливо: 8 л/100 км × 95 руб./л;
+  расходные материалы: 1200 руб. за выезд.
+
+## Запуск
+
+```powershell
+dotnet run --project .\FacadeReport\src\TravelFacade.Client\TravelFacade.Client.csproj
+```
+
+## Структура
+
+```text
+FacadeReport.sln
+src/
+  TravelFacade.Core/
+    EngineerTrip.cs                       # заявка, маршрут и план выезда
+    EngineerDispatchFacade.cs             # фасад
+    Subsystem/
+      DiagnosticsService.cs               # удалённая диагностика
+      RoutePlanner.cs                     # маршруты по Москве
+      TravelCostCalculator.cs             # стоимость выезда
+      EngineerNotifier.cs                 # уведомление инженера
+  TravelFacade.Client/
+    Program.cs                            # клиент
+diagram/
+  facade-class-diagram.drawio
+  facade-class-diagram.drawio.svg
+```

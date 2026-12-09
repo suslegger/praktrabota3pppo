@@ -1,0 +1,173 @@
+<mxfile host="Electron">
+  <diagram id="facade-class-diagram" name="Facade">
+    <mxGraphModel dx="2314" dy="877" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1220" pageHeight="760" math="0" shadow="0" adaptiveColors="auto">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="client" parent="1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;startSize=46;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;spacingTop=4;" value="&lt;b&gt;Program&lt;/b&gt;&lt;br&gt;&lt;i&gt;«Client»&lt;/i&gt;" vertex="1">
+          <mxGeometry height="90" width="220" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="client-main" parent="client" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+Main(): void" vertex="1">
+          <mxGeometry height="24" width="220" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="facade" parent="1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;startSize=46;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;spacingTop=4;" value="&lt;b&gt;EngineerDispatchFacade&lt;/b&gt;&lt;br&gt;&lt;i&gt;«Facade»&lt;/i&gt;" vertex="1">
+          <mxGeometry height="190" width="420" x="40" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="f-diag" parent="facade" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="-diagnostics: DiagnosticsService" vertex="1">
+          <mxGeometry height="24" width="420" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="f-route" parent="facade" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="-routes: RoutePlanner" vertex="1">
+          <mxGeometry height="24" width="420" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="f-cost" parent="facade" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="-cost: TravelCostCalculator" vertex="1">
+          <mxGeometry height="24" width="420" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="f-note" parent="facade" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="-notifier: EngineerNotifier" vertex="1">
+          <mxGeometry height="24" width="420" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="f-plan" parent="facade" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+PlanTrip(request): EngineerTripPlan" vertex="1">
+          <mxGeometry height="24" width="420" y="142" as="geometry" />
+        </mxCell>
+        <mxCell id="f-print" parent="facade" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+PrintPlan(plan): void" vertex="1">
+          <mxGeometry height="24" width="420" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="request" parent="1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;startSize=46;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;spacingTop=4;" value="&lt;b&gt;EngineerTripRequest&lt;/b&gt;&lt;br&gt;&lt;i&gt;«Input data»&lt;/i&gt;" vertex="1">
+          <mxGeometry height="148" width="300" x="520" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="r-id" parent="request" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+IncidentId: string" vertex="1">
+          <mxGeometry height="24" width="300" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="r-ws" parent="request" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+WorkstationId: string" vertex="1">
+          <mxGeometry height="24" width="300" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="r-addr" parent="request" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+Address: string" vertex="1">
+          <mxGeometry height="24" width="300" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="r-fault" parent="request" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+FaultCode: string" vertex="1">
+          <mxGeometry height="24" width="300" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="plan" parent="1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;startSize=46;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;spacingTop=4;" value="&lt;b&gt;EngineerTripPlan&lt;/b&gt;&lt;br&gt;&lt;i&gt;«Result»&lt;/i&gt;" vertex="1">
+          <mxGeometry height="244" width="320" x="870" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p-id" parent="plan" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+IncidentId: string" vertex="1">
+          <mxGeometry height="24" width="320" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="p-ws" parent="plan" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+WorkstationId: string" vertex="1">
+          <mxGeometry height="24" width="320" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="p-dec" parent="plan" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+Decision: string" vertex="1">
+          <mxGeometry height="24" width="320" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="p-dist" parent="plan" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+DistanceKm: double" vertex="1">
+          <mxGeometry height="24" width="320" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="p-time" parent="plan" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+TravelMinutes: int" vertex="1">
+          <mxGeometry height="24" width="320" y="142" as="geometry" />
+        </mxCell>
+        <mxCell id="p-cost" parent="plan" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+Cost: decimal" vertex="1">
+          <mxGeometry height="24" width="320" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="p-msg" parent="plan" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+Notification: string" vertex="1">
+          <mxGeometry height="24" width="320" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="diagnostics" parent="1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;startSize=46;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;spacingTop=4;" value="&lt;b&gt;DiagnosticsService&lt;/b&gt;&lt;br&gt;&lt;i&gt;«Subsystem»&lt;/i&gt;" vertex="1">
+          <mxGeometry height="110" width="280" x="40" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="diagnostics-m" parent="diagnostics" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+CanFixRemotely(faultCode): bool" vertex="1">
+          <mxGeometry height="24" width="280" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="routes" parent="1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;startSize=46;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;spacingTop=4;" value="&lt;b&gt;RoutePlanner&lt;/b&gt;&lt;br&gt;&lt;i&gt;«Subsystem»&lt;/i&gt;" vertex="1">
+          <mxGeometry height="110" width="280" x="350" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="routes-m" parent="routes" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+Build(address): RoutePlan" vertex="1">
+          <mxGeometry height="24" width="280" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="cost" parent="1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;startSize=46;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;spacingTop=4;" value="&lt;b&gt;TravelCostCalculator&lt;/b&gt;&lt;br&gt;&lt;i&gt;«Subsystem»&lt;/i&gt;" vertex="1">
+          <mxGeometry height="110" width="280" x="660" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="cost-m" parent="cost" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+Calculate(route): decimal" vertex="1">
+          <mxGeometry height="24" width="280" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="notifier" parent="1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;startSize=46;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;spacingTop=4;" value="&lt;b&gt;EngineerNotifier&lt;/b&gt;&lt;br&gt;&lt;i&gt;«Subsystem»&lt;/i&gt;" vertex="1">
+          <mxGeometry height="110" width="280" x="40" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="notifier-m" parent="notifier" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+Notify(wsId, plan): string" vertex="1">
+          <mxGeometry height="24" width="280" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="routeplan" parent="1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;startSize=46;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;spacingTop=4;" value="&lt;b&gt;RoutePlan&lt;/b&gt;&lt;br&gt;&lt;i&gt;«Result»&lt;/i&gt;" vertex="1">
+          <mxGeometry height="110" width="280" x="350" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="routeplan-d" parent="routeplan" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+DistanceKm: double" vertex="1">
+          <mxGeometry height="24" width="280" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="routeplan-t" parent="routeplan" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;spacingLeft=8;spacingRight=6;" value="+TravelMinutes: int" vertex="1">
+          <mxGeometry height="24" width="280" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e-client" edge="1" parent="1" source="client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;endArrow=open;endFill=0;dashed=1;" target="facade" value="использует">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-request" edge="1" parent="1" source="request" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;endArrow=open;endFill=0;exitX=0;exitY=0.5;dashed=1;" target="f-diag" value="заявка">
+          <mxGeometry relative="1" x="0.0215" as="geometry">
+            <Array as="points">
+              <mxPoint x="470" y="114" />
+              <mxPoint x="470" y="240" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-plan" edge="1" parent="1" source="facade" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;endArrow=open;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;" target="plan" value="возвращает">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="500" y="275" />
+              <mxPoint x="840" y="275" />
+              <mxPoint x="840" y="162" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-diag" edge="1" parent="1" source="facade" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;endArrow=open;endFill=0;exitX=0.15;exitY=1;entryX=0.5;entryY=0;dashed=1;" target="diagnostics" value="делегирует">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="103" y="400" />
+              <mxPoint x="180" y="400" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-routes" edge="1" parent="1" source="facade" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;endArrow=open;endFill=0;exitX=0.45;exitY=1;entryX=0.5;entryY=0;dashed=1;" target="routes" value="делегирует">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="229" y="400" />
+              <mxPoint x="490" y="400" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-cost" edge="1" parent="1" source="facade" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;endArrow=open;endFill=0;exitX=0.75;exitY=1;entryX=0.5;entryY=0;dashed=1;" target="cost" value="делегирует">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="355" y="400" />
+              <mxPoint x="800" y="400" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-notify" edge="1" parent="1" source="facade" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;endArrow=open;endFill=0;exitX=0;exitY=0.8;entryX=0.5;entryY=0;dashed=1;" target="notifier" value="делегирует">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="20" y="400" />
+              <mxPoint x="20" y="580" />
+              <mxPoint x="180" y="580" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-route-plan" edge="1" parent="1" source="routes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;endArrow=open;endFill=0;dashed=1;" target="routeplan" value="создаёт">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-cost-route" edge="1" parent="1" source="cost" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;endArrow=open;endFill=0;dashed=1;" target="routeplan" value="использует">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="650" />
+              <mxPoint x="650" y="650" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
