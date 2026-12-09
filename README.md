@@ -44,13 +44,13 @@
 Из корня репозитория:
 
 ```powershell
-dotnet run --project .\BuilderReport\src\ItSupport.BuilderReport.csproj
+dotnet run --project .\src\ItSupport.BuilderReport.csproj
 ```
 
 Можно передать свой TXT-файл:
 
 ```powershell
-dotnet run --project .\BuilderReport\src\ItSupport.BuilderReport.csproj -- .\BuilderReport\input\article-valid.txt
+dotnet run --project .\src\ItSupport.BuilderReport.csproj -- .\BuilderReport\input\article-valid.txt
 ```
 
 После запуска создаются:
@@ -94,8 +94,7 @@ dotnet run --project .\BuilderReport\src\ItSupport.BuilderReport.csproj -- .\Bui
 README.md
 diagram/
    ├── builder-class-diagram.drawio
-   ├── builder-class-diagram.drawio.svg
-   └── builder-class-diagram.drawio.png
+   └── builder-class-diagram.drawio.svg
 input/
    ├── article-valid.txt
    └── article-invalid.txt
@@ -122,7 +121,6 @@ src/
 
 - `builder-class-diagram.drawio` — редактируемый файл draw.io;
 - `builder-class-diagram.drawio.svg` — векторное изображение;
-- `builder-class-diagram.drawio.png` — растровое изображение для отчёта.
 
 На диаграмме показаны `Program` (Client), `ArticleConversionDirector`
 (Director), `ArticleDocumentBuilder` (Builder), два конкретных строителя,
