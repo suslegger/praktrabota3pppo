@@ -3,7 +3,7 @@ using System.Text;
 namespace ItSupport.BuilderReport;
 
 /// <summary>
-/// Клиент паттерна Строитель. Читает статьи из TXT-файлов, проверяет хеш-код,
+/// Клиент паттерна Строитель. Читает отчёты из TXT-файлов, проверяет хеш-код,
 /// создаёт распорядителя с конкретным строителем и сохраняет результаты.
 /// </summary>
 internal static class Program
@@ -19,8 +19,8 @@ internal static class Program
             ? args
             : new[]
             {
-                Path.Combine(inputDirectory, "article-valid.txt"),
-                Path.Combine(inputDirectory, "article-invalid.txt")
+                Path.Combine(inputDirectory, "report-valid.txt"),
+                Path.Combine(inputDirectory, "report-invalid.txt")
             };
 
         var processed = 0;
@@ -39,7 +39,7 @@ internal static class Program
 
         if (processed == 0)
         {
-            Console.WriteLine("Не найдено ни одного TXT-файла со статьёй.");
+            Console.WriteLine("Не найдено ни одного TXT-файла с отчётом.");
             return;
         }
 
@@ -53,23 +53,23 @@ internal static class Program
         Console.WriteLine($"ИСХОДНЫЙ ФАЙЛ: {Path.GetFileName(path)}");
         Console.WriteLine(new string('=', 70));
 
-        var article = ArticleTxtReader.Read(path);
-        var hash = ArticleHashValidator.Validate(article);
+        var report = ReportTxtReader.Read(path);
+        var hash = ReportHashValidator.Validate(report);
 
-        Console.WriteLine($"Заголовок:        {article.Title}");
-        Console.WriteLine($"Авторы:           {string.Join("; ", article.Authors)}");
+        Console.WriteLine($"Заголовок:        {report.Title}");
+        Console.WriteLine($"Авторы:           {string.Join("; ", report.Authors)}");
         Console.WriteLine($"Хеш-код в файле:  {hash.ExpectedHash}");
         Console.WriteLine($"Расчётный хеш:    {hash.ActualHash}");
         Console.WriteLine($"Проверка:         {(hash.IsValid ? "хеш-код КОРРЕКТНЫЙ" : "хеш-код НЕКОРРЕКТНЫЙ")}");
         Console.WriteLine();
 
-        var textBuilder = new ArticleTextBuilder();
-        var textDirector = new ArticleConversionDirector(textBuilder);
-        var textDocument = textDirector.Construct(article, hash);
+        var textBuilder = new ReportTextBuilder();
+        var textDirector = new ReportConversionDirector(textBuilder);
+        var textDocument = textDirector.Construct(report, hash);
 
-        var xmlBuilder = new ArticleXmlBuilder();
-        var xmlDirector = new ArticleConversionDirector(xmlBuilder);
-        var xmlDocument = xmlDirector.Construct(article, hash);
+        var xmlBuilder = new ReportXmlBuilder();
+        var xmlDirector = new ReportConversionDirector(xmlBuilder);
+        var xmlDocument = xmlDirector.Construct(report, hash);
 
         Console.WriteLine("--- Текстовое представление ---");
         textDocument.Print();

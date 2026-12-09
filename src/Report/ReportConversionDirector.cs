@@ -4,21 +4,21 @@ namespace ItSupport.BuilderReport;
 /// Распорядитель (Director). Знает порядок шагов построения документа,
 /// но не знает, какое именно представление собирает конкретный строитель.
 /// </summary>
-public sealed class ArticleConversionDirector
+public sealed class ReportConversionDirector
 {
-    private readonly ArticleDocumentBuilder _builder;
+    private readonly ReportDocumentBuilder _builder;
 
-    public ArticleConversionDirector(ArticleDocumentBuilder builder)
+    public ReportConversionDirector(ReportDocumentBuilder builder)
     {
         _builder = builder;
     }
 
-    public ArticleDocument Construct(Article article, HashValidationResult hash)
+    public ReportDocument Construct(Report report, HashValidationResult hash)
     {
-        _builder.BuildTitle(article);
-        _builder.BuildAuthors(article);
-        _builder.BuildBody(article);
-        _builder.BuildHash(article, hash);
+        _builder.BuildTitle(report);
+        _builder.BuildAuthors(report);
+        _builder.BuildBody(report);
+        _builder.BuildHash(report, hash);
 
         return _builder.GetResult();
     }

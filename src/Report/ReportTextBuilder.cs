@@ -1,33 +1,33 @@
 namespace ItSupport.BuilderReport;
 
 /// <summary>
-/// Конкретный строитель: собирает текстовое представление статьи.
+/// Конкретный строитель: собирает текстовое представление отчёта.
 /// </summary>
-public sealed class ArticleTextBuilder : ArticleDocumentBuilder
+public sealed class ReportTextBuilder : ReportDocumentBuilder
 {
     private HashValidationResult? _hash;
 
-    public override void BuildTitle(Article article)
+    public override void BuildTitle(Report report)
     {
         AppendLine(new string('=', 62));
-        AppendLine($"СТАТЬЯ: {article.Title}");
+        AppendLine($"ОТЧЕТ: {report.Title}");
         AppendLine(new string('=', 62));
     }
 
-    public override void BuildAuthors(Article article)
+    public override void BuildAuthors(Report report)
     {
-        AppendLine($"Авторы: {string.Join("; ", article.Authors)}");
+        AppendLine($"Авторы: {string.Join("; ", report.Authors)}");
         AppendLine();
     }
 
-    public override void BuildBody(Article article)
+    public override void BuildBody(Report report)
     {
-        AppendLine("Текст статьи:");
-        AppendLine(article.Body);
+        AppendLine("Текст отчёта:");
+        AppendLine(report.Body);
         AppendLine();
     }
 
-    public override void BuildHash(Article article, HashValidationResult hash)
+    public override void BuildHash(Report report, HashValidationResult hash)
     {
         _hash = hash;
 
@@ -41,6 +41,6 @@ public sealed class ArticleTextBuilder : ArticleDocumentBuilder
         }
     }
 
-    public override ArticleDocument GetResult()
+    public override ReportDocument GetResult()
         => new("TEXT", Content.ToString(), _hash?.IsValid ?? false);
 }

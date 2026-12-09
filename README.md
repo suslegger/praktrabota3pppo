@@ -1,39 +1,39 @@
 # Практическая работа № 5. Паттерн «Строитель» (Builder)
 
-Консольное приложение преобразует статью из текстового файла формата TXT
-в XML-документ и проверяет корректность хеш-кода статьи. Тема статьи —
+Консольное приложение преобразует отчёт из текстового файла формата TXT
+в XML-документ и проверяет корректность хеш-кода отчёта. Тема отчёта —
 отчёт об инциденте в интеллектуальной платформе сопровождения
 ИТ-инфраструктуры.
 
 ## Что делает программа
 
-1. Читает TXT-файл статьи. Формат файла:
+1. Читает TXT-файл отчёта. Формат файла:
 
    ```text
-   TITLE: заголовок статьи
+   TITLE: заголовок отчёта
    AUTHORS: Фамилия И.О.; Фамилия И.О.
-   HASH: sha256-хеш статьи
+   HASH: sha256-хеш отчёта
    ---
-   текст статьи
+   текст отчёта
    ```
 
-2. Считает SHA-256 от канонического представления статьи
+2. Считает SHA-256 от канонического представления отчёта
    (заголовок + авторы + текст) и сравнивает с `HASH` из файла.
-3. Создаёт распорядителя `ArticleConversionDirector` с конкретным строителем.
+3. Создаёт распорядителя `ReportConversionDirector` с конкретным строителем.
 4. Последовательно выполняет шаги построения:
    - заголовок;
    - авторы;
-   - текст статьи;
+   - текст отчёта;
    - блок проверки хеш-кода.
-5. Получает готовый продукт `ArticleDocument`:
-   - в текстовом виде (`ArticleTextBuilder`);
-   - в XML-виде (`ArticleXmlBuilder`).
+5. Получает готовый продукт `ReportDocument`:
+   - в текстовом виде (`ReportTextBuilder`);
+   - в XML-виде (`ReportXmlBuilder`).
 6. Выводит оба представления в консоль и сохраняет их в папку `output/`.
 
 Демонстрационные файлы:
 
-- `input/article-valid.txt` — хеш-код корректен;
-- `input/article-invalid.txt` — текст изменён, хеш-код не совпадает.
+- `input/report-valid.txt` — хеш-код корректен;
+- `input/report-invalid.txt` — текст изменён, хеш-код не совпадает.
 
 Для невалидного файла программа не скрывает ошибку: документ всё равно
 строится, но в текстовом отчёте выводится «НЕКОРРЕКТНЫЙ», а в XML —
@@ -50,25 +50,25 @@ dotnet run --project .\src\ItSupport.BuilderReport.csproj
 Можно передать свой TXT-файл:
 
 ```powershell
-dotnet run --project .\src\ItSupport.BuilderReport.csproj -- .\BuilderReport\input\article-valid.txt
+dotnet run --project .\src\ItSupport.BuilderReport.csproj -- .\input\report-valid.txt
 ```
 
 После запуска создаются:
 
-- `output/article-valid.txt` — текстовое представление;
-- `output/article-valid.xml` — XML-представление;
-- `output/article-invalid.txt` — отчёт с сообщением о неверном хеше;
-- `output/article-invalid.xml` — XML с `valid="false"`.
+- `output/report-valid.txt` — текстовое представление;
+- `output/report-valid.xml` — XML-представление;
+- `output/report-invalid.txt` — отчёт с сообщением о неверном хеше;
+- `output/report-invalid.xml` — XML с `valid="false"`.
 
 ## Участники паттерна
 
 | Роль | Класс | Назначение |
 |---|---|---|
-| Product | `ArticleDocument` | готовый документ: формат, содержимое, признак валидности хеша |
-| Builder | `ArticleDocumentBuilder` | абстрактные шаги построения документа |
-| ConcreteBuilder | `ArticleTextBuilder` | собирает текстовое представление |
-| ConcreteBuilder | `ArticleXmlBuilder` | собирает XML-представление |
-| Director | `ArticleConversionDirector` | задаёт порядок шагов построения |
+| Product | `ReportDocument` | готовый документ: формат, содержимое, признак валидности хеша |
+| Builder | `ReportDocumentBuilder` | абстрактные шаги построения документа |
+| ConcreteBuilder | `ReportTextBuilder` | собирает текстовое представление |
+| ConcreteBuilder | `ReportXmlBuilder` | собирает XML-представление |
+| Director | `ReportConversionDirector` | задаёт порядок шагов построения |
 | Client | `Program` | читает файл, проверяет хеш и запускает директора |
 
 ## Проверка хеш-кода
@@ -76,7 +76,7 @@ dotnet run --project .\src\ItSupport.BuilderReport.csproj -- .\BuilderReport\inp
 Хеш считается по строке:
 
 ```text
-<заголовок>\n<авторы через "; ">\n<текст статьи>
+<заголовок>\n<авторы через "; ">\n<текст отчёта>
 ```
 
 Перед вычислением:
@@ -96,21 +96,21 @@ diagram/
    ├── builder-class-diagram.drawio
    └── builder-class-diagram.drawio.svg
 input/
-   ├── article-valid.txt
-   └── article-invalid.txt
+   ├── report-valid.txt
+   └── report-invalid.txt
 src/
    ├── Domain/
-   │   └── Article.cs                 # статья, прочитанная из TXT
+   │   └── Report.cs                 # отчёт, прочитанный из TXT
    ├── Input/
-   │   └── ArticleTxtReader.cs        # разбор TXT-файла
+   │   └── ReportTxtReader.cs        # разбор TXT-файла
    ├── Services/
-   │   └── ArticleHashValidator.cs    # SHA-256 и проверка хеша
+   │   └── ReportHashValidator.cs    # SHA-256 и проверка хеша
    ├── Report/
-   │   ├── ArticleDocument.cs         # продукт
-   │   ├── ArticleDocumentBuilder.cs  # абстрактный строитель
-   │   ├── ArticleTextBuilder.cs      # текстовый строитель
-   │   ├── ArticleXmlBuilder.cs       # XML-строитель
-   │   └── ArticleConversionDirector.cs # распорядитель
+   │   ├── ReportDocument.cs         # продукт
+   │   ├── ReportDocumentBuilder.cs  # абстрактный строитель
+   │   ├── ReportTextBuilder.cs      # текстовый строитель
+   │   ├── ReportXmlBuilder.cs       # XML-строитель
+   │   └── ReportConversionDirector.cs # распорядитель
    ├── Program.cs                     # клиент
    └── ItSupport.BuilderReport.csproj
 ```
@@ -122,7 +122,7 @@ src/
 - `builder-class-diagram.drawio` — редактируемый файл draw.io;
 - `builder-class-diagram.drawio.svg` — векторное изображение;
 
-На диаграмме показаны `Program` (Client), `ArticleConversionDirector`
-(Director), `ArticleDocumentBuilder` (Builder), два конкретных строителя,
-продукт `ArticleDocument`, входная модель `Article`, читатель TXT
-`ArticleTxtReader` и проверка хеша `ArticleHashValidator`.
+На диаграмме показаны `Program` (Client), `ReportConversionDirector`
+(Director), `ReportDocumentBuilder` (Builder), два конкретных строителя,
+продукт `ReportDocument`, входная модель `Report`, читатель TXT
+`ReportTxtReader` и проверка хеша `ReportHashValidator`.

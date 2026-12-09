@@ -1,22 +1,22 @@
 namespace ItSupport.BuilderReport;
 
 /// <summary>
-/// Конкретный строитель: собирает XML-представление статьи.
+/// Конкретный строитель: собирает XML-представление отчёта.
 /// </summary>
-public sealed class ArticleXmlBuilder : ArticleDocumentBuilder
+public sealed class ReportXmlBuilder : ReportDocumentBuilder
 {
     private HashValidationResult? _hash;
 
-    public override void BuildTitle(Article article)
+    public override void BuildTitle(Report report)
     {
-        AppendLine("  <title>" + Escape(article.Title) + "</title>");
+        AppendLine("  <title>" + Escape(report.Title) + "</title>");
     }
 
-    public override void BuildAuthors(Article article)
+    public override void BuildAuthors(Report report)
     {
         AppendLine("  <authors>");
 
-        foreach (var author in article.Authors)
+        foreach (var author in report.Authors)
         {
             AppendLine($"    <author>{Escape(author)}</author>");
         }
@@ -24,12 +24,12 @@ public sealed class ArticleXmlBuilder : ArticleDocumentBuilder
         AppendLine("  </authors>");
     }
 
-    public override void BuildBody(Article article)
+    public override void BuildBody(Report report)
     {
-        AppendLine($"  <body>{Escape(article.Body)}</body>");
+        AppendLine($"  <body>{Escape(report.Body)}</body>");
     }
 
-    public override void BuildHash(Article article, HashValidationResult hash)
+    public override void BuildHash(Report report, HashValidationResult hash)
     {
         _hash = hash;
 
@@ -39,14 +39,14 @@ public sealed class ArticleXmlBuilder : ArticleDocumentBuilder
                    $"valid=\"{hash.IsValid.ToString().ToLowerInvariant()}\" />");
     }
 
-    public override ArticleDocument GetResult()
+    public override ReportDocument GetResult()
     {
         var xml = "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n" +
-                  "<article>\n" +
+                  "<report>\n" +
                   Content +
-                  "</article>\n";
+                  "</report>\n";
 
-        return new ArticleDocument("XML", xml, _hash?.IsValid ?? false);
+        return new ReportDocument("XML", xml, _hash?.IsValid ?? false);
     }
 
     private static string Escape(string value)

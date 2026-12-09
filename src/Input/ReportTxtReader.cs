@@ -3,18 +3,18 @@ using System.Text;
 namespace ItSupport.BuilderReport;
 
 /// <summary>
-/// Читает статью из текстового файла. Формат файла:
-/// строки "TITLE:", "AUTHORS:", "HASH:", затем строка "---" и текст статьи.
+/// Читает отчёт из текстового файла. Формат файла:
+/// строки "TITLE:", "AUTHORS:", "HASH:", затем строка "---" и текст отчёта.
 /// </summary>
-public static class ArticleTxtReader
+public static class ReportTxtReader
 {
     private const string Separator = "---";
 
-    public static Article Read(string path)
+    public static Report Read(string path)
     {
         if (!File.Exists(path))
         {
-            throw new FileNotFoundException($"Файл статьи не найден: {path}", path);
+            throw new FileNotFoundException($"Файл отчёта не найден: {path}", path);
         }
 
         var text = File.ReadAllText(path, Encoding.UTF8)
@@ -39,7 +39,7 @@ public static class ArticleTxtReader
 
         if (authors.Length == 0)
         {
-            throw new FormatException($"В файле {Path.GetFileName(path)} не указаны авторы статьи.");
+            throw new FormatException($"В файле {Path.GetFileName(path)} не указаны авторы отчёта.");
         }
 
         var hash = GetRequired(fields, "HASH", path);
@@ -47,10 +47,10 @@ public static class ArticleTxtReader
 
         if (body.Length == 0)
         {
-            throw new FormatException($"В файле {Path.GetFileName(path)} отсутствует текст статьи.");
+            throw new FormatException($"В файле {Path.GetFileName(path)} отсутствует текст отчёта.");
         }
 
-        return new Article(title, authors, body, hash);
+        return new Report(title, authors, body, hash);
     }
 
     private static Dictionary<string, string> ParseHeader(IEnumerable<string> lines)

@@ -3,7 +3,7 @@ using System.Text;
 
 namespace ItSupport.BuilderReport;
 
-/// <summary>Результат проверки хеш-кода статьи.</summary>
+/// <summary>Результат проверки хеш-кода отчёта.</summary>
 public sealed record HashValidationResult(string ExpectedHash, string ActualHash)
 {
     public bool IsValid =>
@@ -11,28 +11,28 @@ public sealed record HashValidationResult(string ExpectedHash, string ActualHash
 }
 
 /// <summary>
-/// Считает SHA-256 от канонического представления статьи и сравнивает
+/// Считает SHA-256 от канонического представления отчёта и сравнивает
 /// полученное значение с хеш-кодом, указанным в TXT-файле.
 /// </summary>
-public static class ArticleHashValidator
+public static class ReportHashValidator
 {
-    public static HashValidationResult Validate(Article article)
-        => new(article.ExpectedHash.Trim(), ComputeHash(article));
+    public static HashValidationResult Validate(Report report)
+        => new(report.ExpectedHash.Trim(), ComputeHash(report));
 
     /// <summary>
-    /// Каноническое представление: заголовок, авторы через "; " и текст статьи.
+    /// Каноническое представление: заголовок, авторы через "; " и текст отчёта.
     /// Переводы строк приводятся к \n, пробелы в конце строк удаляются.
     /// </summary>
-    public static string BuildCanonicalText(Article article)
+    public static string BuildCanonicalText(Report report)
     {
-        var authors = string.Join("; ", article.Authors.Select(author => author.Trim()));
-        var body = NormalizeBody(article.Body);
-        return $"{article.Title.Trim()}\n{authors}\n{body}";
+        var authors = string.Join("; ", report.Authors.Select(author => author.Trim()));
+        var body = NormalizeBody(report.Body);
+        return $"{report.Title.Trim()}\n{authors}\n{body}";
     }
 
-    public static string ComputeHash(Article article)
+    public static string ComputeHash(Report report)
     {
-        var bytes = Encoding.UTF8.GetBytes(BuildCanonicalText(article));
+        var bytes = Encoding.UTF8.GetBytes(BuildCanonicalText(report));
         return Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
     }
 
